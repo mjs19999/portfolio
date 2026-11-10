@@ -717,11 +717,13 @@
               <code>select_for_update()</code> on the open-assignment lookup.
             </li>
             <li>
-              <strong>No test suite.</strong> <code>core/tests.py</code> is still
-              the five-line file <code>startapp</code> generated. For a system
-              whose entire value is one invariant about custody, the first test
-              to write is obvious, and its absence is the least defensible thing
-              on this page.
+              <strong>Tests run by hand, and one is missing.</strong> The suite
+              covers issuing, returning and transferring assets, each group's
+              permissions, model and form validation, and the backup and restore
+              commands. I run it by hand before each release; there is no CI
+              yet. The test it lacks is the one this system most needs: two
+              requests issuing the same asset at the same moment. It cannot
+              pass until the fix above is in.
             </li>
             <li>
               <strong>Reference-data hygiene.</strong> Beyond
@@ -738,7 +740,7 @@
             </li>
           </ul>
           <p>
-            The order is deliberate: the concurrency gap and the missing tests
+            The order is deliberate: the concurrency gap and its missing test
             are the same job, because the test that proves an asset cannot be
             held twice is also the test that proves the fix worked.
           </p>
