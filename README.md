@@ -22,6 +22,7 @@ assets/css/components.css            layer table, spec blocks, tiers, controls
 assets/css/rtl.css                   Arabic fonts + direction fixes, loaded only by ar/
 assets/js/theme.js                   theme toggle (18 lines)
 assets/js/nav.js                     scrollspy for the nav (24 lines)
+assets/img/                          the Google Cloud skill badge
 assets/pdf/                          both CVs (the editable .docx files live outside this repo)
 ```
 

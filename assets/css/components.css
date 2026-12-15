@@ -327,6 +327,22 @@
   letter-spacing: 0.03em;
 }
 
+/* A credential image. The card is white in both themes, so the radius matches
+   the one drawn on it and no white corners show on the dark page. */
+.badge {
+  display: block;
+  width: 15rem;
+  max-width: 100%;
+  margin-block: var(--space-4);
+}
+
+.badge img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
 /* Language switch in the masthead. Its label is always written in the language
    it switches TO, in that language's own script — a reader looking for Arabic
    scans for Arabic, not for the word "Arabic". */
