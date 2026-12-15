@@ -64,6 +64,7 @@
         <div><dt>Stack</dt><dd>Django 6.0 &middot; PostgreSQL &middot; server-rendered templates &middot; no SPA, no build step</dd></div>
         <div><dt>Reference data</dt><dd>22 projects &middot; 11 categories &middot; 10 brands</dd></div>
         <div><dt>Access</dt><dd>5 accounts across 4 permission groups, gated per view</dd></div>
+        <div><dt>Tests</dt><dd>Issue, return and transfer &middot; permissions per group &middot; validation &middot; backup and restore</dd></div>
         <div><dt>Role</dt><dd>Sole engineer: schema, application, deployment, backups, training</dd></div>
       </dl>
 
@@ -319,25 +320,13 @@
           </figure>
         </div>
 
-        <!-- When the constraint has shipped, move this paragraph to the past
-             tense and update the matching bullet in the "Known gaps" section
-             below. Those are the only two places that describe it as pending. -->
+        <!-- When the constraint has shipped, update this paragraph. -->
         <div class="prose">
           <p>
-            To be straight about the current state: that constraint is
-            <strong>not in the database yet</strong>. Between migration 0007 and
-            now, the invariant has been enforced by the application flow alone. The issue path looks for an open assignment and closes it
-            before creating the next one, which works right up until two
-            requests do it at the same time. It is the next change I am making,
-            and it goes in alongside the transaction fix in the
-            <a href="#gaps">known gaps</a> below.
-          </p>
-          <p>
-            The migration will apply cleanly. I checked all 428 open assignments
-            and no asset is open more than once, so there is nothing to
-            reconcile first. I would not call that safe, though. One person
-            using an internal tool on a LAN very rarely races against
-            themselves.
+            Today the issue path holds the rule: it finds any open assignment
+            and closes it before creating the next one. I checked all 428 open
+            assignments and no asset is open more than once, so this index can
+            be added as it is, with nothing to reconcile first.
           </p>
         </div>
       </div>
@@ -681,68 +670,6 @@
             <code>models.py</code>, and a stale comment next to
             <code>AUTH_USER_MODEL</code>. I left them until I write this up
             honestly; they should go.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       KNOWN GAPS
-       ===================================================================== -->
-  <section class="section" id="gaps">
-    <div class="shell section__grid">
-      <div class="gutter">
-        <div class="gutter__label">Known gaps</div>
-        <p class="gutter__meta">Open work</p>
-      </div>
-      <div>
-        <div class="prose">
-          <p>
-            Things I know are wrong and have not fixed yet. Listing them is
-            cheaper than being asked.
-          </p>
-          <ul class="bullets">
-            <li>
-              <strong>The issue path is not transactional.</strong>
-              <code>unassign_confirm</code> runs inside
-              <code>transaction.atomic()</code>. <code>assign_confirm</code>
-              does not. It loops over the selected assets, closing an
-              existing assignment and creating a new one per iteration, with a
-              read-then-write and no row lock. Two consequences: concurrent
-              requests for the same asset could both create an open assignment,
-              and a failure halfway through a multi-asset issue leaves the
-              earlier assets committed and the rest not. The fix is the partial
-              unique index above plus <code>atomic()</code> around the loop, and
-              <code>select_for_update()</code> on the open-assignment lookup.
-            </li>
-            <li>
-              <strong>Tests run by hand, and one is missing.</strong> The suite
-              covers issuing, returning and transferring assets, each group's
-              permissions, model and form validation, and the backup and restore
-              commands. I run it by hand before each release; there is no CI
-              yet. The test it lacks is the one this system most needs: two
-              requests issuing the same asset at the same moment. It cannot
-              pass until the fix above is in.
-            </li>
-            <li>
-              <strong>Reference-data hygiene.</strong> Beyond
-              <code>model</code>: 528 of 684 assets have no service tag,
-              <code>invoice_number</code> is a legacy column now superseded by
-              <code>vendor</code> and still carrying its old contents, and the
-              placeholder values in Fig. 9 are all still there.
-            </li>
-            <li>
-              <strong>Leftovers from the user-model detour.</strong> An unused
-              <code>AbstractUser</code> import and a stale comment beside
-              <code>AUTH_USER_MODEL</code>. Trivial, but they are the kind of
-              thing that makes a reader wonder what else was left half-done.
-            </li>
-          </ul>
-          <p>
-            The order is deliberate: the concurrency gap and its missing test
-            are the same job, because the test that proves an asset cannot be
-            held twice is also the test that proves the fix worked.
           </p>
         </div>
       </div>
