@@ -22,6 +22,7 @@ assets/css/components.css            layer table, spec blocks, tiers, controls
 assets/css/rtl.css                   Arabic fonts + direction fixes, loaded only by ar/
 assets/js/theme.js                   theme toggle (18 lines)
 assets/js/nav.js                     scrollspy for the nav (24 lines)
+assets/img/                          the Google Cloud skill badge
 assets/pdf/                          both CVs (the editable .docx files live outside this repo)
 ```
 
@@ -101,5 +102,5 @@ contains no employee data, no signatures and no screenshots — Fig. 6 is a
 redrawn interface sketch with invented values, and the caption says so. The
 aggregate data-quality figures are real and carry no personal data.
 
-Two paragraphs in it describe a database constraint and a transaction fix as
-pending. An HTML comment marks them. Update both when those ship.
+One paragraph in it describes a database constraint as the next step. An HTML
+comment marks it. Update it when that ships.

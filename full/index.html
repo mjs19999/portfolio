@@ -92,6 +92,10 @@
             <td class="layer__proof"><a href="https://github.com/mjs19999/smart_menu_brain" target="_blank" rel="noopener">Repo &#8599;</a></td>
           </tr>
           <tr>
+            <th scope="row" class="layer__what">Several microservices behind one API Gateway on Google Cloud. Background jobs queue through Pub/Sub; results are kept in Firestore.</th>
+            <td class="layer__proof">Private repo</td>
+          </tr>
+          <tr>
             <th scope="row" class="layer__what">Object identification, recognition and tracking, integrated into a UAS mission pipeline and tested to find where it stopped being reliable.</th>
             <td class="layer__proof">Employer's code</td>
           </tr>
@@ -102,6 +106,10 @@
           <tr>
             <th scope="row" class="layer__what">OBD-II PID queries over UART to an ELM327 adapter, decoding live coolant, RPM, speed and throttle readings off a running engine.</th>
             <td class="layer__proof"><a href="https://github.com/mjs19999/SmartOBDII-Final" target="_blank" rel="noopener">Repo &#8599;</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="layer__what">Vision and control on one ESP32: one FreeRTOS task finds a rolling ball in every 36.5&nbsp;ms camera frame and predicts its path, another steers a servo arm every 20&nbsp;ms.</th>
+            <td class="layer__proof">Private repo</td>
           </tr>
           <tr>
             <th scope="row" class="layer__what">AES encryption and decryption as an explicit algorithmic state machine in Verilog. Control signals written by hand, not inferred.</th>
@@ -193,16 +201,16 @@
     <div class="shell section__grid">
       <div class="gutter">
         <div class="gutter__label">Built</div>
-        <p class="gutter__meta">5 projects<br>4 public repos</p>
+        <p class="gutter__meta">7 projects<br>4 public repos</p>
       </div>
 
       <div class="stack-v--loose stack-v">
         <div class="section__intro">
-          <h2>Five things I have actually built.</h2>
+          <h2>Seven things I have actually built.</h2>
           <p class="lead">
-            There are five because that is how many I have. Four have code
-            you can read; the fifth belongs to my employer, so it gets an
-            architecture write-up instead of a repository link.
+            Four have code you can read. One belongs to my employer, so it
+            gets an architecture write-up instead of a repository link, and
+            two are in private repositories.
           </p>
         </div>
 
@@ -229,9 +237,9 @@
               has ever signed for equipment.
             </p>
             <p>
-              The write-up covers the schema, the write path, a uniqueness
-              constraint I got wrong and why, the backup and restore commands,
-              and the two decisions I would reverse.
+              The write-up covers the schema, the write path, how SQL nulls
+              affect a uniqueness constraint, the backup and restore commands,
+              and the reasoning behind the design.
             </p>
           </div>
           <div class="spec__links">
@@ -273,6 +281,31 @@
 
         <article class="spec">
           <div class="spec__head">
+            <h3 class="spec__title">Microservices on Google Cloud</h3>
+            <span class="tag">Private repo</span>
+          </div>
+          <dl class="spec__meta">
+            <div><dt>Role</dt><dd>Team leader</dd></div>
+            <div><dt>Stack</dt><dd>Python &middot; Flask &middot; Cloud Run &middot; API Gateway &middot; Pub/Sub &middot; Firestore &middot; Cloud Storage</dd></div>
+            <div><dt>Services</dt><dd>Weather, generative AI (Gemini and Lyria 3 on Vertex AI), saved results</dd></div>
+            <div><dt>APIs</dt><dd>REST and GraphQL, with OpenAPI specs</dd></div>
+          </dl>
+          <div class="spec__body prose">
+            <p>
+              A weather and generative AI app split into small services that
+              deploy separately. The services are private, so every request
+              from the page goes through one API Gateway.
+            </p>
+            <p>
+              Generation can run in the background. The AI service puts the
+              job on Pub/Sub, a worker running the same code writes the result
+              back, and the page polls until it is done.
+            </p>
+          </div>
+        </article>
+
+        <article class="spec">
+          <div class="spec__head">
             <h3 class="spec__title">Smart OBD-II, a diagnostic that reasons instead of reporting</h3>
             <span class="tag tag--signal">Public</span>
           </div>
@@ -307,6 +340,31 @@
 
         <article class="spec">
           <div class="spec__head">
+            <h3 class="spec__title">Real-time vision and control on an ESP32</h3>
+            <span class="tag">Private repo</span>
+          </div>
+          <dl class="spec__meta">
+            <div><dt>Role</dt><dd>Two-person project</dd></div>
+            <div><dt>Stack</dt><dd>C++ &middot; ESP32 &middot; FreeRTOS &middot; OV2640 camera &middot; servo</dd></div>
+            <div><dt>Tasks</dt><dd>Servo every 20&nbsp;ms, vision once per camera frame</dd></div>
+            <div><dt>Timing</dt><dd>New target about 21&nbsp;ms after a frame is done, against a 36.5&nbsp;ms frame period</dd></div>
+          </dl>
+          <div class="spec__body prose">
+            <p>
+              A camera looks down on a small field. For every frame the board
+              finds the ball, predicts where it will cross the goal line, and
+              swings an arm toward that point.
+            </p>
+            <p>
+              The priorities are rate-monotonic: the shorter the period, the
+              higher the priority. The servo task runs on the other core, so
+              decoding a frame never holds up the arm.
+            </p>
+          </div>
+        </article>
+
+        <article class="spec">
+          <div class="spec__head">
             <h3 class="spec__title">AES in Verilog, as an explicit state machine</h3>
             <span class="tag tag--signal">Public &middot; 6&#9733; 4 forks</span>
           </div>
@@ -330,8 +388,7 @@
             </p>
             <p>
               Six people outside the course have starred it and four have
-              forked it, which is the only external validation I have on any of
-              this.
+              forked it.
             </p>
           </div>
           <div class="spec__links">
@@ -415,6 +472,7 @@
             <ul class="tier__items">
               <li>Django REST Framework</li>
               <li>REST API design</li>
+              <li>Google Cloud: Cloud Run, Pub/Sub, Firestore</li>
               <li>scikit-learn</li>
               <li>pandas / NumPy</li>
               <li>OpenCV</li>
@@ -441,7 +499,7 @@
           </div>
 
           <div class="tier tier--open">
-            <div class="tier__label">Learning now, not yet interview-ready</div>
+            <div class="tier__label">Learning now</div>
             <ul class="tier__items">
               <li>Linux administration beyond daily use</li>
               <li>systemd / journald / permissions</li>
@@ -454,10 +512,8 @@
         </div>
 
         <p class="note">
-          I keep that last group honest and on the page. If something is listed
-          there, I can tell you what I have read and what I have built
-          with it. I have not run it in production. Better you know that before
-          we start talking than halfway through a screen share.
+          Ask me about anything in that last group. I can tell you what I have
+          read and what I have built with it.
         </p>
       </div>
     </div>
@@ -500,6 +556,36 @@
               processor and the AES state machine both came out of this degree.
               The architecture and digital design courses are where the
               processor at the bottom of the table above begins.
+            </p>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role__head">
+            <h3>Google Cloud skill badge: Store, Process, and Manage Data on Google Cloud - Console</h3>
+            <span class="role__org">Google Cloud &middot; issued Oct. 28, 2026</span>
+          </div>
+          <div class="role__body prose">
+            <a class="badge" href="https://www.credly.com/badges/ab304311-0cdf-413b-b927-09cd6aa5e7be" target="_blank" rel="noopener"><img src="../assets/img/google-cloud-skill-badge.png" width="480" height="320" loading="lazy" alt="Google Cloud skill badge: Store, Process, and Manage Data on Google Cloud - Console"></a>
+            <p>
+              Earned in a hands-on challenge lab: store images in Cloud Storage,
+              process them with Cloud Functions, and pass them to another
+              application through Pub/Sub.
+            </p>
+            <p>
+              <a class="link-mono" href="https://www.credly.com/badges/ab304311-0cdf-413b-b927-09cd6aa5e7be" target="_blank" rel="noopener">Verify on Credly &#8599;</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role__head">
+            <h3>Udemy course: [NEW] Ultimate AWS Certified Cloud Practitioner CLF-C02 2027</h3>
+            <span class="role__org">Udemy &middot; completed Dec. 15, 2026 &middot; 14.5 hours</span>
+          </div>
+          <div class="role__body prose">
+            <p>
+              <a class="link-mono" href="https://ude.my/UC-e800a7f8-43d9-4dfc-87f5-a309547f1633" target="_blank" rel="noopener">Course certificate &#8599;</a>
             </p>
           </div>
         </article>
