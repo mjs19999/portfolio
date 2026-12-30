@@ -84,7 +84,7 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row" class="layer__what">A custody ledger for 684 assets and 933 employee records, 428 currently signed out, with two signatures required on every transfer.</th>
+            <th scope="row" class="layer__what">A custody ledger for 684 assets and 933 employee records, 428 currently signed out, with role-based access and an audit trail behind every transfer.</th>
             <td class="layer__proof"><a href="../work/khonaini-asset-system.html">Case study &rarr;</a></td>
           </tr>
           <tr>
@@ -175,17 +175,18 @@
           </div>
           <div class="role__body prose">
             <p>
-              I worked alongside computer-vision and machine-learning
-              specialists on object identification, recognition and tracking,
-              and integrated those components into a larger mission pipeline.
+              I brought AI vision on board an unmanned aircraft. I built up its
+              NVIDIA Jetson Nano from scratch (JetPack, CUDA, PyTorch and
+              OpenCV on ARM), trained YOLO models, and ran them on the aircraft
+              to identify, recognise and track objects.
             </p>
             <p>
-              Much of my time went to evaluation rather than model-building:
-              running the system across different environments and scenarios to
-              find the conditions where it stopped being reliable. That is
-              still the part of this kind of work I find most useful. A
-              model that performs well in one setting and nowhere else hasn't
-              been finished, it has been demonstrated.
+              With computer-vision and machine-learning specialists, I
+              integrated detection and tracking into the aircraft's mission
+              pipeline, then stress-tested it across environments and scenarios
+              to find where it stopped being reliable. A model that performs
+              well in one setting and nowhere else hasn't been finished, it has
+              been demonstrated.
             </p>
           </div>
         </article>
@@ -230,11 +231,11 @@
             <p>
               Not really an inventory system. A custody ledger. Its job is
               to prove who accepted responsibility for a machine, so every
-              transfer captures two signatures on a pad, the employee's and an
-              authority's, and assignment rows are closed rather than deleted.
+              transfer is authorised and recorded, and assignment rows are
+              closed rather than deleted.
               Everything that carries custody history is
               <code>on_delete=PROTECT</code>: you cannot delete an employee who
-              has ever signed for equipment.
+              has ever held equipment.
             </p>
             <p>
               The write-up covers the schema, the write path, how SQL nulls
@@ -285,7 +286,7 @@
             <span class="tag">Private repo</span>
           </div>
           <dl class="spec__meta">
-            <div><dt>Role</dt><dd>Team leader, team of three; I built the web page</dd></div>
+            <div><dt>Role</dt><dd>Team leader and front-end developer</dd></div>
             <div><dt>Stack</dt><dd>Python &middot; Flask &middot; Cloud Run &middot; API Gateway &middot; Pub/Sub &middot; Firestore &middot; Cloud Storage</dd></div>
             <div><dt>Services</dt><dd>Weather, generative AI (Gemini and Lyria 3 on Vertex AI), saved results</dd></div>
             <div><dt>APIs</dt><dd>REST and GraphQL, with OpenAPI specs</dd></div>
@@ -344,7 +345,6 @@
             <span class="tag">Private repo</span>
           </div>
           <dl class="spec__meta">
-            <div><dt>Role</dt><dd>Two-person project</dd></div>
             <div><dt>Stack</dt><dd>C++ &middot; ESP32 &middot; FreeRTOS &middot; OV2640 camera &middot; servo</dd></div>
             <div><dt>Tasks</dt><dd>Servo every 20&nbsp;ms, vision once per camera frame</dd></div>
             <div><dt>Timing</dt><dd>New target about 21&nbsp;ms after a frame is done, against a 36.5&nbsp;ms frame period</dd></div>
